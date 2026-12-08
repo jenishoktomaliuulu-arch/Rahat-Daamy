@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHAT DAAMY — Ресторан восточной и европейской кухни</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Живой фон с кыргызским оймо, плавно плывущим вверх -->
+  <div class="oymo-bg" aria-hidden="true"></div>
+
+  <div class="site-wrapper">
+    <!-- Hero-шапка для ПК и смартфона -->
+    <header class="hero-header">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="live-dot"></span>
+          <span>ВОСТОЧНАЯ И ЕВРОПЕЙСКАЯ КУХНЯ • КОФЕЙНЯ</span>
+        </div>
+        <h1 class="hero-title">RAHAT DAAMY</h1>
+        <p class="hero-subtitle">
+          Авторские блюда восточной кухни, свежая выпечка, завтраки с 08:00 до 12:00 и большие порции на компанию.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-chip">
+            <span class="chip-label">Завтраки</span>
+            <strong>08:00 – 12:00</strong>
+          </div>
+          <div class="highlight-chip">
+            <span class="chip-label">Формат</span>
+            <strong>Зал, вынос и доставка</strong>
+          </div>
+          <div class="highlight-chip">
+            <span class="chip-label">Быстрый заказ</span>
+            <strong>Через WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Поиск по блюдам -->
+      <div class="hero-tools">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="dish-search" placeholder="Найти блюдо (плов, лагман, цезарь, капучино)..." />
+        </div>
+      </div>
+    </header>
+
+    <!-- Липкая панель категорий -->
+    <nav class="categories-bar" id="categories-bar" aria-label="Разделы меню"></nav>
+
+    <!-- Основной каталог с фото-карточками -->
+    <main class="catalog-container" id="menu-list"></main>
+
+    <!-- Подвал сайта -->
+    <footer class="site-footer">
+      <div class="footer-brand">RAHAT DAAMY</div>
+      <p>Онлайн-меню и оформление предзаказа на вынос, в зале, на компанию и с доставкой</p>
+    </footer>
+  </div>
+
+  <!-- Плавающая панель корзины -->
+  <div class="cart-bar hidden" id="cart-bar">
+    <button type="button" class="cart-open-btn" id="open-cart-btn">
+      <div class="cart-left">
+        <span class="cart-badge" id="cart-count">0</span>
+        <span>Ваш заказ</span>
+      </div>
+      <span class="cart-center">Перейти к оформлению →</span>
+      <strong class="cart-price" id="cart-total">0 с</strong>
+    </button>
+  </div>
+
+  <!-- Модальное окно корзины -->
+  <div class="modal-backdrop hidden" id="cart-modal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2>Оформление заказа</h2>
+          <p class="modal-sub">Проверьте позиции перед отправкой в WhatsApp</p>
+        </div>
+        <button type="button" class="close-modal-btn" id="close-cart-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="На вынос">На вынос</button>
+        <button type="button" class="mode-btn" data-mode="В зале">В зале</button>
+        <button type="button" class="mode-btn" data-mode="На компанию">На компанию</button>
+        <button type="button" class="mode-btn" data-mode="Доставка">Доставка</button>
+      </div>
+
+      <!-- Блок адреса и примечания по оплате доставки -->
+      <div class="delivery-box hidden" id="delivery-box">
+        <label for="delivery-address" class="delivery-label">Адрес куда доставить *</label>
+        <input
+          type="text"
+          id="delivery-address"
+          class="note-input"
+          placeholder="Укажите улицу, номер дома, подъезд / квартиру или ориентир..."
+        />
+        <p class="delivery-error hidden" id="delivery-error">
+          Пожалуйста, укажите адрес доставки перед переходом в WhatsApp.
+        </p>
+      </div>
+
+      <div class="cart-items-box" id="cart-items-box"></div>
+
+      <input
+        type="text"
+        id="order-note"
+        class="note-input"
+        placeholder="Комментарий к заказу (например: без лука, к 13:30, столик №4)..."
+      />
+
+      <div class="modal-foot">
+        <div class="delivery-notice hidden" id="delivery-notice">
+          <strong>Условия доставки:</strong> заказ оформляем и передаём мы, а оплату самой доставки (например, через Яндекс Доставку или курьерский сервис) гость оплачивает самостоятельно.
+        </div>
+
+        <div class="total-line">
+          <span>Итоговая сумма:</span>
+          <strong id="modal-total">0 с</strong>
+        </div>
+        <button type="button" class="wa-send-btn" id="send-wa-btn">
+          Отправить заказ в WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс для увеличения фото блюда -->
+  <div class="photo-lightbox hidden" id="photo-lightbox">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="close-lightbox-btn">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
